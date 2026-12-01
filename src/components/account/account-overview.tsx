@@ -20,7 +20,7 @@ export function AccountOverview() {
   const recentOrders = orderList.slice(0, 3);
   const savedProducts = (wishlist.data ?? []).slice(0, 3);
   const defaultAddress = addresses.data?.find((address) => address.is_default) ?? addresses.data?.[0];
-  const symbol = settings.currency_symbol ?? "$";
+  const symbol = settings.currency_symbol ?? "ل.س";
 
   const stats = [
     {

@@ -19,7 +19,7 @@ export function CartView() {
   const [couponBusy, setCouponBusy] = useState(false);
   const [busyItem, setBusyItem] = useState<number | null>(null);
 
-  const symbol = settings.currency_symbol ?? "$";
+  const symbol = settings.currency_symbol ?? "ل.س";
   const items = cart?.items ?? [];
   const subtotal = cart?.subtotal ?? 0;
   const threshold = cart?.free_shipping_threshold ?? Number(settings.free_shipping_threshold ?? 100);
@@ -242,7 +242,7 @@ export function CartView() {
                 </Button>
 
                 <p className="mt-3 text-center text-[10px] uppercase tracking-[0.12em] text-stone">
-                  Cash on delivery · Bank transfer · USD / LBP
+                  Cash on delivery · Bank transfer · Syrian pounds
                 </p>
               </div>
             </aside>

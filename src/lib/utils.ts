@@ -8,16 +8,13 @@ export function cn(...inputs: ClassValue[]) {
 export function formatMoney(value: number | string | null | undefined, symbol = "$") {
   const amount = Number(value ?? 0);
   if (!Number.isFinite(amount)) return `${symbol}0.00`;
+  if (symbol === "ل.س" || symbol === "SYP") {
+    return `${Math.round(amount).toLocaleString("en-US")} ${symbol}`;
+  }
   return `${symbol}${amount.toLocaleString("en-US", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })}`;
-}
-
-export function formatLbp(value: number | string | null | undefined, rate = 89500) {
-  const amount = Number(value ?? 0) * Number(rate || 0);
-  if (!Number.isFinite(amount)) return "0 LBP";
-  return `${Math.round(amount / 1000) * 1000} LBP`.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
 export function formatDate(value?: string | null, opts?: Intl.DateTimeFormatOptions) {

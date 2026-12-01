@@ -31,7 +31,7 @@ export function AccountOrderDetail({ orderNumber }: { orderNumber: string }) {
   const [confirmCancel, setConfirmCancel] = useState(false);
 
   const order = orderQuery.data;
-  const symbol = order && order.currency !== "USD" ? order.currency : settings.currency_symbol ?? "$";
+  const symbol = order && order.currency !== settings.currency ? order.currency : settings.currency_symbol ?? "ل.س";
 
   const cancel = useMutation({
     mutationFn: async () => (await store.post<Order>(`/orders/${orderNumber}/cancel`)).data,

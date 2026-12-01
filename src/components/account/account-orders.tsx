@@ -19,7 +19,7 @@ export function AccountOrders() {
 
   const list = orders.data?.data ?? [];
   const meta = orders.data?.meta;
-  const symbol = settings.currency_symbol ?? "$";
+  const symbol = settings.currency_symbol ?? "ل.س";
 
   if (orders.isLoading) {
     return (

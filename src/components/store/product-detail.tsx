@@ -20,7 +20,7 @@ import { store } from "@/lib/api";
 import { useCart, useSettings } from "@/components/providers";
 import { useProduct, useProductReviews, useToggleWishlist, useWishlist } from "@/lib/hooks";
 import type { AttributeValue } from "@/lib/types";
-import { cn, formatLbp, formatMoney, mediaUrl, toNumber } from "@/lib/utils";
+import { cn, formatMoney, mediaUrl, toNumber } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/form";
@@ -291,9 +291,6 @@ export function ProductDetail({ slug }: { slug: string }) {
                   {formatMoney(comparePrice, settings.currency_symbol ?? "$")}
                 </span>
               ) : null}
-              <span className="text-[11px] text-stone">
-                ≈ {formatLbp(variantPrice, Number(settings.lbp_rate ?? 89500))}
-              </span>
             </div>
 
             {product.short_description ? (

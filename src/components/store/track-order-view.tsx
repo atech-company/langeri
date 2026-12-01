@@ -72,7 +72,7 @@ export function TrackOrderView() {
 
   const currentIndex = order ? steps.findIndex((step) => step.key === order.status) : -1;
   const isCancelled = order ? ["cancelled", "returned"].includes(order.status) : false;
-  const symbol = order && order.currency !== "USD" ? order.currency : settings.currency_symbol ?? "$";
+  const symbol = order && order.currency !== settings.currency ? order.currency : settings.currency_symbol ?? "ل.س";
 
   return (
     <>

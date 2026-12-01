@@ -55,7 +55,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         brand: { "@type": "Brand", name: product.brand?.name ?? "MUSE" },
         offers: {
           "@type": "Offer",
-          priceCurrency: "USD",
+          priceCurrency: "SYP",
           price: product.effective_price,
           availability:
             (product.variants ?? []).some((variant) => variant.stock > 0) || !product.variants?.length

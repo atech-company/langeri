@@ -84,7 +84,7 @@ export function CheckoutView() {
   });
 
   const cart = summaryQuery.data?.cart ?? contextCart;
-  const symbol = cart?.currency === "USD" || !cart ? settings.currency_symbol ?? "$" : cart.currency;
+  const symbol = !cart || cart.currency === settings.currency ? settings.currency_symbol ?? "ل.س" : cart.currency;
 
   const [fields, setFields] = useState<CheckoutFields>(emptyFields);
   const [method, setMethod] = useState<PaymentKey>("cod");

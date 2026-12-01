@@ -204,7 +204,6 @@ export interface Settings {
   pinterest?: string;
   currency?: string;
   currency_symbol?: string;
-  lbp_rate?: string;
   shipping_fee?: string;
   free_shipping_threshold?: string;
   tax_rate?: string;

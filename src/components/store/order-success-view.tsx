@@ -75,7 +75,7 @@ export function OrderSuccessView() {
   }
 
   const { order, payment } = snapshot;
-  const symbol = order.currency === "USD" ? settings.currency_symbol ?? "$" : order.currency;
+  const symbol = order.currency === settings.currency ? settings.currency_symbol ?? "ل.س" : order.currency;
   const shipping = order.addresses?.find((address) => address.type === "shipping") ?? order.addresses?.[0];
   const firstName = order.customer_name.split(" ")[0];
   const instructions = payment?.instructions ?? settings.payment_instructions;
