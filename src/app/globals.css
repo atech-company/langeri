@@ -1,26 +1,224 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /*
+   * Palette sampled from the logo — a magenta crown (#e63a8e) with pale pink
+   * petals (#f4a9c9) on white. Everything below is derived from those two so
+   * the storefront, the wordmark and the packaging read as one brand.
+   */
+  --color-ivory: #fdf2f8;
+  --color-cream: #fff9fc;
+  --color-sand: #fbe6f1;
+  --color-beige: #f7d2e4;
+  --color-ink: #1c0f17;
+  --color-charcoal: #33202b;
+  --color-stone: #7e6270;
+  --color-champagne: #f4a9c9;
+  --color-gold: #c02472;
+  --color-blush: #fbd8e9;
+  --color-rose: #e63a8e;
+  --color-line: #f5d9e8;
+  --color-success: #4c7a5b;
+  --color-warning: #b07d3a;
+  --color-danger: #a4473f;
+
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", "Times New Roman", Georgia, serif;
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.6s ease both;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-pop: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --admin-bg: #f5f4f1;
+  --admin-panel: #ffffff;
+  --admin-panel-soft: #faf9f7;
+  --admin-line: #e7e2da;
+  --admin-text: #1c1a17;
+  --admin-muted: #7c746a;
+  --admin-accent: #1c1a17;
+}
+
+.dark {
+  --admin-bg: #0f1012;
+  --admin-panel: #17181b;
+  --admin-panel-soft: #1d1f22;
+  --admin-line: #2a2c30;
+  --admin-text: #f3f0ea;
+  --admin-muted: #98938b;
+  --admin-accent: #f3f0ea;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-admin-bg: var(--admin-bg);
+  --color-admin-panel: var(--admin-panel);
+  --color-admin-soft: var(--admin-panel-soft);
+  --color-admin-line: var(--admin-line);
+  --color-admin-text: var(--admin-text);
+  --color-admin-muted: var(--admin-muted);
+  --color-admin-accent: var(--admin-accent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /*
+   * Arabic is the default language: swap the Latin faces for the Arabic ones.
+   * `html[lang="ar"]` outranks the `:root` declaration emitted by @theme, so the
+   * override reaches every element that reads --font-sans / --font-serif.
+   */
+  html[lang="ar"] {
+    --font-sans: var(--font-arabic-sans), var(--font-jost), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+    --font-serif: var(--font-arabic-serif), var(--font-cormorant), "Times New Roman", Georgia, serif;
+  }
+
+  /* Letter-spacing tears Arabic letterforms apart — keep the script tight. */
+  html[lang="ar"] [class*="tracking-"] {
+    letter-spacing: normal;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-gold);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-luxe {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 84rem;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-luxe { padding-inline: 2rem; }
+  }
+
+  @media (min-width: 1280px) {
+    .container-luxe { padding-inline: 3rem; }
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+  }
+
+  .link-line {
+    position: relative;
+    display: inline-block;
+  }
+
+  .link-line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .link-line:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .prose-luxe {
+    color: var(--color-charcoal);
+    font-size: 0.9375rem;
+    line-height: 1.85;
+  }
+
+  .prose-luxe p { margin-bottom: 1.15rem; }
+  .prose-luxe h3 {
+    font-size: 1.375rem;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+  .prose-luxe a { text-decoration: underline; text-underline-offset: 3px; }
+  .prose-luxe ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 1.15rem; }
+
+  .admin-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+  .admin-scroll::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-admin-muted) 35%, transparent);
+    border-radius: 999px;
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+  body * { visibility: hidden; }
+  #admin-invoice,
+  #admin-invoice * { visibility: visible; }
+  #admin-invoice {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
 }
