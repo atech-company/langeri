@@ -94,6 +94,8 @@
 
   html {
     scroll-behavior: smooth;
+    max-width: 100%;
+    overflow-x: clip;
   }
 
   /*
@@ -113,6 +115,8 @@
 
   body {
     background-color: var(--color-cream);
+    max-width: 100%;
+    overflow-x: clip;
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 15px;

@@ -260,7 +260,10 @@ export function SiteHeader() {
 
       {/* Mobile drawer */}
       <div
-        className={cn("fixed inset-0 z-50 lg:hidden", menuOpen ? "pointer-events-auto" : "pointer-events-none")}
+        className={cn(
+          "fixed inset-0 z-50 max-w-[100dvw] overflow-hidden lg:hidden",
+          menuOpen ? "pointer-events-auto" : "pointer-events-none",
+        )}
         aria-hidden={!menuOpen}
       >
         <div
@@ -272,19 +275,19 @@ export function SiteHeader() {
         />
         <div
           className={cn(
-            "absolute top-0 flex h-full w-[86vw] max-w-sm flex-col border-blush/70 bg-gradient-to-b from-cream via-cream to-[#fdeaf4] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            "absolute top-0 flex h-dvh w-[min(86dvw,24rem)] max-w-[calc(100dvw-1rem)] flex-col overflow-hidden border-blush/70 bg-gradient-to-b from-cream via-cream to-[#fdeaf4] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
             isRtl
               ? "right-0 rounded-l-[2rem] border-l shadow-[-30px_0_80px_-50px_rgba(20,17,15,0.6)]"
               : "left-0 rounded-r-[2rem] border-r shadow-[30px_0_80px_-50px_rgba(20,17,15,0.6)]",
             menuOpen ? "translate-x-0" : isRtl ? "translate-x-full" : "-translate-x-full",
           )}
         >
-          <div className="flex items-center justify-between border-b border-blush/50 px-5 py-4">
-            <span className="flex items-center gap-2 font-serif text-3xl text-ink">
+          <div className="flex min-w-0 items-center justify-between gap-2 border-b border-blush/50 px-4 py-4 sm:px-5">
+            <span className="flex min-w-0 items-center gap-2 truncate font-serif text-xl text-ink sm:text-3xl">
               {storeName}
               <Heart className="h-3 w-3 text-rose" fill="currentColor" aria-hidden />
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1.5">
               <LanguageToggle />
               <button
                 type="button"
