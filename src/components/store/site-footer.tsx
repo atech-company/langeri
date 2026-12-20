@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useSettings } from "@/components/providers";
 import { useCategories, useNavigation } from "@/lib/hooks";
 import { brandName, pageLabel } from "@/lib/i18n";
@@ -38,14 +38,14 @@ export function SiteFooter() {
   const address = pick(settings.address_ar, settings.address);
 
   return (
-    <footer className="mt-24 border-t border-line bg-ivory">
+    <footer className="mt-24 border-t border-white/15 bg-ink text-cream [&_.border-line]:border-white/15 [&_.text-charcoal]:text-cream/75 [&_.text-ink]:text-cream [&_.text-stone]:text-cream/55">
       <div className="container-luxe py-14 md:py-16">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           <div className="lg:pe-8">
-            <Link href="/" className="font-serif text-4xl text-ink">
+            <Link href="/" className="font-serif text-4xl text-cream">
               {storeName}
             </Link>
-            <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-stone">
+            <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-cream/65">
               {pick(settings.footer_text_ar, settings.footer_text)}
             </p>
             <div className="mt-6 flex items-center gap-3">
@@ -146,6 +146,17 @@ export function SiteFooter() {
           <Link href="/admin" className="transition-colors hover:text-ink">{t("footer.studioLogin")}</Link>
         </div>
       </div>
+      {settings.whatsapp ? (
+        <a
+          href={`https://wa.me/${settings.whatsapp.replace(/\D/g, "")}`}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="WhatsApp"
+          className="fixed bottom-5 end-5 z-30 grid h-14 w-14 place-items-center rounded-full border border-white/70 bg-cream text-ink shadow-xl transition-transform hover:scale-105"
+        >
+          <MessageCircle className="h-6 w-6" />
+        </a>
+      ) : null}
     </footer>
   );
 }

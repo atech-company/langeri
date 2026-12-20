@@ -43,7 +43,7 @@ export function Hero({ banners }: { banners: Banner[] }) {
   const ctaLabel = pick(active.cta_label_ar, active.cta_label);
 
   return (
-    <section className="relative h-[76vh] max-h-[760px] min-h-[500px] w-full overflow-hidden bg-sand">
+    <section className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-sand lg:min-h-[680px]">
       {slides.map((banner, slideIndex) => (
         <div
           key={banner.id}
@@ -66,7 +66,7 @@ export function Hero({ banners }: { banners: Banner[] }) {
           {/* The copy sits on the inline start, so the scrim follows the direction. */}
           <div
             className={cn(
-              "absolute inset-0 via-ink/25 to-transparent from-ink/60",
+              "absolute inset-0 via-black/25 to-transparent from-black/70",
               isRtl ? "bg-gradient-to-l" : "bg-gradient-to-r",
             )}
           />
@@ -74,13 +74,13 @@ export function Hero({ banners }: { banners: Banner[] }) {
         </div>
       ))}
 
-      <div className="container-luxe relative z-10 flex h-full items-center">
-        <div className="max-w-xl text-cream">
+      <div className="container-luxe relative z-10 flex h-full items-center pt-20 lg:pt-36">
+        <div className={cn("max-w-xl text-white", isRtl ? "ms-auto text-right" : "me-auto text-left")}>
           {eyebrow ? (
             <p className="mb-4 text-[10px] uppercase tracking-[0.3em] text-cream/80">{eyebrow}</p>
           ) : null}
           {title ? (
-            <h1 key={active.id} className="animate-fade-up font-serif text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[4.25rem]">
+            <h1 key={active.id} className="animate-fade-up font-serif text-[2.5rem] font-semibold leading-[1.12] sm:text-6xl lg:text-[4rem]">
               {title}
             </h1>
           ) : null}
@@ -90,7 +90,7 @@ export function Hero({ banners }: { banners: Banner[] }) {
           {ctaLabel && active.cta_url ? (
             <Link
               href={active.cta_url}
-              className="group mt-8 inline-flex h-11 items-center gap-3 border border-cream/60 px-6 text-[10px] uppercase tracking-[0.22em] text-cream transition-colors hover:bg-cream hover:text-ink"
+              className="group mt-8 inline-flex h-11 items-center gap-3 border border-white bg-gold/90 px-7 text-[12px] text-white transition-colors hover:bg-white hover:text-ink"
             >
               {ctaLabel}
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />

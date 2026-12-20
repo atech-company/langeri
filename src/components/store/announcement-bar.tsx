@@ -4,14 +4,16 @@ import { useState } from "react";
 import { X } from "lucide-react";
 import { useSettings } from "@/components/providers";
 import { useLocale } from "@/lib/i18n/locale-provider";
+import { usePathname } from "next/navigation";
 
 export function AnnouncementBar() {
   const settings = useSettings();
   const { t, pick } = useLocale();
   const [visible, setVisible] = useState(true);
+  const pathname = usePathname();
 
   const announcement = pick(settings.announcement_ar, settings.announcement);
-  if (!visible || !announcement) return null;
+  if (!visible || !announcement || pathname === "/") return null;
 
   return (
     <div className="relative bg-ink text-cream">

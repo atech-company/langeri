@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Heart } from "lucide-react";
-import { useAuth } from "@/components/providers";
+import { useAuth, useSettings } from "@/components/providers";
 import { useToggleWishlist, useWishlist } from "@/lib/hooks";
 import { useLocale } from "@/lib/i18n/locale-provider";
 import type { Product } from "@/lib/types";
@@ -20,6 +20,7 @@ export function ProductCard({
   className?: string;
 }) {
   const { isAuthenticated } = useAuth();
+  const settings = useSettings();
   const { t } = useLocale();
   const { data: wishlist } = useWishlist();
   const toggle = useToggleWishlist();
@@ -94,8 +95,8 @@ export function ProductCard({
           ) : null}
           <h3 className="mt-1 font-serif text-[17px] leading-snug text-ink">{product.name}</h3>
           <div className="mt-1.5 flex items-baseline gap-2 text-[13px]">
-            <span className={cn(sale ? "text-rose" : "text-ink")}>{formatMoney(effective)}</span>
-            {sale ? <span className="text-[11px] text-stone line-through">{formatMoney(price)}</span> : null}
+            <span className={cn(sale ? "text-gold" : "text-ink")}>{formatMoney(effective, settings.currency_symbol ?? "ل.س")}</span>
+            {sale ? <span className="text-[11px] text-stone line-through">{formatMoney(price, settings.currency_symbol ?? "ل.س")}</span> : null}
           </div>
           {colors.length > 0 ? (
             <div className="mt-2 flex items-center gap-1.5">

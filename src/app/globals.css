@@ -8,18 +8,18 @@
    * petals (#f4a9c9) on white. Everything below is derived from those two so
    * the storefront, the wordmark and the packaging read as one brand.
    */
-  --color-ivory: #fdf2f8;
-  --color-cream: #fff9fc;
-  --color-sand: #fbe6f1;
-  --color-beige: #f7d2e4;
-  --color-ink: #1c0f17;
-  --color-charcoal: #33202b;
-  --color-stone: #7e6270;
-  --color-champagne: #f4a9c9;
-  --color-gold: #c02472;
-  --color-blush: #fbd8e9;
-  --color-rose: #e63a8e;
-  --color-line: #f5d9e8;
+  --color-ivory: #f4efe7;
+  --color-cream: #faf7f1;
+  --color-sand: #e8dfd1;
+  --color-beige: #d7c9b8;
+  --color-ink: #2b2118;
+  --color-charcoal: #4a3b2d;
+  --color-stone: #837466;
+  --color-champagne: #d8b878;
+  --color-gold: #bd8b3d;
+  --color-blush: #eadfce;
+  --color-rose: #9d6743;
+  --color-line: #ddd2c4;
   --color-success: #4c7a5b;
   --color-warning: #b07d3a;
   --color-danger: #a4473f;
