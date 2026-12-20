@@ -41,13 +41,13 @@ const emptyFields: CheckoutFields = {
   line2: "",
   city: "",
   area: "",
-  country: "Lebanon",
+  country: "Syria",
   instructions: "",
   notes: "",
 };
 
 const paymentCopy: Record<PaymentKey, string> = {
-  cod: "Settle in cash when your pieces arrive. Available across Lebanon.",
+  cod: "Settle in cash when your pieces arrive. Available across Syria.",
   manual: "Bank transfer or in-store payment. We share the details with your confirmation.",
   online: "Pay securely by card. You will be guided through payment after ordering.",
 };
@@ -120,7 +120,7 @@ export function CheckoutView() {
       line2: current.line2 || address?.line2 || "",
       city: current.city || address?.city || "",
       area: current.area || address?.area || "",
-      country: current.country || address?.country || "Lebanon",
+      country: current.country || address?.country || "Syria",
       instructions: current.instructions || address?.instructions || "",
     }));
   }, [addresses, user]);
@@ -277,7 +277,7 @@ export function CheckoutView() {
             </section>
 
             <section>
-              <SectionTitle step="02" title="Delivery address" description="We deliver across Lebanon and beyond." />
+              <SectionTitle step="02" title="Delivery address" description="We deliver across Syria and selected nearby areas." />
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <Field label="Address" htmlFor="line1" error={fieldError("line1")} className="sm:col-span-2">
                   <Input

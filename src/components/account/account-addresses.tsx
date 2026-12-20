@@ -45,7 +45,7 @@ const emptyAddress: AddressFields = {
   city: "",
   area: "",
   postal_code: "",
-  country: "Lebanon",
+  country: "Syria",
   instructions: "",
   is_default: false,
 };
@@ -61,7 +61,7 @@ function toFields(address?: CustomerAddress | null): AddressFields {
     city: address.city,
     area: address.area ?? "",
     postal_code: address.postal_code ?? "",
-    country: address.country ?? "Lebanon",
+    country: address.country ?? "Syria",
     instructions: address.instructions ?? "",
     is_default: Boolean(address.is_default),
   };
@@ -106,7 +106,7 @@ function AddressDialog({
       area: form.area.trim() || null,
       postal_code: form.postal_code.trim() || null,
       instructions: form.instructions.trim() || null,
-      country: form.country.trim() || "Lebanon",
+      country: form.country.trim() || "Syria",
     };
 
     try {
@@ -291,7 +291,7 @@ export function AccountAddresses() {
                 <p>{address.line1}</p>
                 {address.line2 ? <p>{address.line2}</p> : null}
                 <p>{[address.area, address.city].filter(Boolean).join(", ")}</p>
-                <p>{[address.postal_code, address.country ?? "Lebanon"].filter(Boolean).join(" · ")}</p>
+                <p>{[address.postal_code, address.country ?? "Syria"].filter(Boolean).join(" · ")}</p>
                 <p className="pt-1 text-stone">{address.phone}</p>
               </address>
               <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-3">

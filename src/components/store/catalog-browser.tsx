@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { useProducts } from "@/lib/hooks";
+import { useSettings } from "@/components/providers";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/lib/types";
 import { CatalogFiltersPanel, type CatalogFilterState } from "./catalog-filters";
@@ -30,6 +31,7 @@ export function CatalogBrowser({
   hideCategories?: boolean;
   hideCollections?: boolean;
 }) {
+  const settings = useSettings();
   const [filters, setFilters] = useState<CatalogFilterState>({
     sort: "newest",
     page: 1,
@@ -102,7 +104,7 @@ export function CatalogBrowser({
   if (filters.sale) activeChips.push({ label: "On sale", key: "sale" });
   if (filters.min_price || filters.max_price)
     activeChips.push({
-      label: `$${filters.min_price ?? "0"} – $${filters.max_price ?? "∞"}`,
+      label: `${filters.min_price ?? "0"} – ${filters.max_price ?? "∞"} ${settings.currency_symbol ?? "ل.س"}`,
       key: "min_price",
     });
   if (filters.search) activeChips.push({ label: `“${filters.search}”`, key: "search" });

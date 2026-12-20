@@ -81,7 +81,7 @@ export function AccountOverview() {
           <div className="mt-4 border border-dashed border-line bg-cream/60">
             <EmptyState
               title="No orders yet."
-              description="Your first MUSE piece is waiting to be discovered."
+              description="Your first Lingerie Queen piece is waiting to be discovered."
               action={
                 <Button asChild variant="outline" size="sm">
                   <Link href="/shop">Discover the collection</Link>
@@ -136,7 +136,7 @@ export function AccountOverview() {
               <p>{defaultAddress.line1}</p>
               {defaultAddress.line2 ? <p>{defaultAddress.line2}</p> : null}
               <p>{[defaultAddress.area, defaultAddress.city].filter(Boolean).join(", ")}</p>
-              <p>{defaultAddress.country ?? "Lebanon"}</p>
+              <p>{defaultAddress.country ?? "Syria"}</p>
               <p className="pt-1 text-stone">{defaultAddress.phone}</p>
             </address>
           ) : (

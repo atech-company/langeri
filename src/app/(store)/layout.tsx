@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/store/site-footer";
 
 export default function StoreLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="storefront flex min-h-screen flex-col bg-cream">
       <AnnouncementBar />
       <SiteHeader />
       <main className="flex-1">{children}</main>

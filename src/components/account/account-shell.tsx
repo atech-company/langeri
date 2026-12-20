@@ -50,18 +50,18 @@ export function AccountShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="container-luxe py-10 md:py-14">
-      <div className="flex flex-wrap items-end justify-between gap-5 border-b border-line pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-5 border-b border-line bg-ink px-6 py-7 text-cream md:px-8">
         <div className="flex items-center gap-4">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-champagne/25 font-serif text-lg text-gold ring-1 ring-champagne/40">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold font-serif text-lg text-white ring-1 ring-white/30">
             {initials(user.name)}
           </span>
           <div>
             <p className="eyebrow">Your account</p>
-            <h1 className="mt-1 font-serif text-3xl leading-none text-ink">Hello, {user.name.split(" ")[0]}.</h1>
-            <p className="mt-1 text-[12px] text-stone">{user.email}</p>
+            <h1 className="mt-1 font-serif text-3xl leading-none text-cream">Hello, {user.name.split(" ")[0]}.</h1>
+            <p className="mt-1 text-[12px] text-cream/60">{user.email}</p>
           </div>
         </div>
-        <Button variant="outline" size="sm" onClick={() => void handleLogout()}>
+        <Button variant="outline" size="sm" className="border-white/40 text-white hover:border-white hover:bg-white hover:text-ink" onClick={() => void handleLogout()}>
           <LogOut className="h-3.5 w-3.5" /> Sign out
         </Button>
       </div>

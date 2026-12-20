@@ -52,7 +52,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         description: product.short_description ?? product.description,
         sku: product.sku,
         image: product.thumbnail_url ? [product.thumbnail_url] : undefined,
-        brand: { "@type": "Brand", name: product.brand?.name ?? "MUSE" },
+        brand: { "@type": "Brand", name: product.brand?.name ?? "Lingerie Queen" },
         offers: {
           "@type": "Offer",
           priceCurrency: "SYP",

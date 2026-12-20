@@ -21,13 +21,13 @@ export function LanguageToggle({ className }: { className?: string }) {
       aria-label={t("lang.switch")}
       title={t("lang.switch")}
       className={cn(
-        "group flex h-9 items-center gap-1.5 rounded-full border border-blush/70 bg-white/60 px-2.5 text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-rose/60 hover:bg-blush/40 active:translate-y-0 active:scale-95",
+        "group flex h-9 items-center gap-1.5 border border-ink/20 bg-white/60 px-2.5 text-ink transition-all duration-300 hover:border-gold hover:bg-gold hover:text-white active:scale-95",
         className,
       )}
     >
       <Languages
         aria-hidden
-        className="h-[14px] w-[14px] text-rose transition-transform duration-300 group-hover:rotate-12"
+        className="h-[14px] w-[14px] text-gold transition-transform duration-300 group-hover:rotate-12 group-hover:text-white"
       />
       <span className="text-[10px] font-medium uppercase tracking-[0.14em]">{next}</span>
     </button>

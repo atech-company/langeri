@@ -142,6 +142,29 @@
 }
 
 @layer components {
+  .storefront main {
+    background:
+      linear-gradient(to bottom, rgba(255,255,255,0.22), transparent 28rem),
+      var(--color-cream);
+  }
+
+  .storefront main :is(input, textarea, select) {
+    border-radius: 0;
+  }
+
+  .storefront main :is(button, a) {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .storefront .eyebrow {
+    color: var(--color-gold);
+    font-size: 0.625rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+}
+
+@layer components {
   .container-luxe {
     width: 100%;
     margin-inline: auto;

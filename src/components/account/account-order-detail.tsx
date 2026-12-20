@@ -180,7 +180,7 @@ export function AccountOrderDetail({ orderNumber }: { orderNumber: string }) {
                 <p>{shipping.line1}</p>
                 {shipping.line2 ? <p>{shipping.line2}</p> : null}
                 <p>{[shipping.area, shipping.city].filter(Boolean).join(", ")}</p>
-                <p>{shipping.country ?? "Lebanon"}</p>
+                <p>{shipping.country ?? "Syria"}</p>
                 <p className="pt-1 text-stone">{shipping.phone}</p>
                 {shipping.instructions ? <p className="pt-1 text-[12px] text-stone">{shipping.instructions}</p> : null}
               </address>
@@ -211,7 +211,7 @@ export function AccountOrderDetail({ orderNumber }: { orderNumber: string }) {
               Write to us about this order and we will reply within one working day.
             </p>
             <Button asChild variant="outline" size="sm" className="mt-3">
-              <a href={`mailto:${settings.email ?? "hello@muse.com"}?subject=Order ${order.order_number}`}>
+              <a href={`mailto:${settings.email ?? "info@lingeriequeen.com"}?subject=Order ${order.order_number}`}>
                 <Mail className="h-3.5 w-3.5" /> Contact us
               </a>
             </Button>

@@ -11,8 +11,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-ink text-cream hover:bg-charcoal",
-        gold: "bg-champagne text-ink hover:bg-[#ef8fbb]",
+        primary: "border border-gold bg-gold text-white hover:border-ink hover:bg-ink",
+        gold: "border border-gold bg-gold text-white hover:bg-[#a87831]",
         outline: "border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-cream",
         ghost: "text-ink hover:bg-ink/5",
         link: "h-auto p-0 text-ink underline underline-offset-4 hover:text-gold",

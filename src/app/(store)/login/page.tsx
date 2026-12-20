@@ -3,7 +3,7 @@ import { AuthView } from "@/components/store/auth-view";
 
 export const metadata: Metadata = {
   title: "Sign in",
-  description: "Sign in to your MUSE account to follow orders, save addresses and keep a wishlist.",
+  description: "Sign in to your Lingerie Queen account to follow orders, save addresses and keep a wishlist.",
   robots: { index: false, follow: true },
 };
 

@@ -232,7 +232,7 @@ export function CartView() {
                       </Button>
                     </form>
                   )}
-                  <p className="mt-2 text-[10px] text-stone">Try MUSE10 for 10% off your first order.</p>
+                  <p className="mt-2 text-[10px] text-stone">Enter an available promotion code.</p>
                 </div>
 
                 <Button asChild size="lg" className="mt-5 w-full">

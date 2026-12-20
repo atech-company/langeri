@@ -170,7 +170,7 @@ export function OrderSuccessView() {
                   <p>
                     {[shipping.area, shipping.city].filter(Boolean).join(", ")}
                   </p>
-                  <p>{shipping.country ?? "Lebanon"}</p>
+                  <p>{shipping.country ?? "Syria"}</p>
                   <p className="pt-1 text-stone">{shipping.phone}</p>
                   {shipping.instructions ? <p className="pt-1 text-[12px] text-stone">{shipping.instructions}</p> : null}
                 </address>
@@ -209,8 +209,8 @@ export function OrderSuccessView() {
               </Button>
               <p className="text-center text-[11px] leading-relaxed text-stone">
                 Questions? Write to{" "}
-                <a href={`mailto:${settings.email ?? "hello@muse.com"}`} className="underline underline-offset-4">
-                  {settings.email ?? "hello@muse.com"}
+                <a href={`mailto:${settings.email ?? "info@lingeriequeen.com"}`} className="underline underline-offset-4">
+                  {settings.email ?? "info@lingeriequeen.com"}
                 </a>
               </p>
             </div>

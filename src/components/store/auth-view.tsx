@@ -86,10 +86,10 @@ export function AuthView({ mode }: { mode: "login" | "register" }) {
     <div className="container-luxe py-10 md:py-16">
       <div className="mx-auto grid max-w-5xl overflow-hidden border border-line bg-cream lg:grid-cols-[1.05fr_1fr]">
         <div className="relative hidden min-h-[620px] lg:block">
-          <Image src={editorial} alt="MUSE editorial" fill sizes="(max-width: 1024px) 0px, 50vw" className="object-cover" priority />
+          <Image src={editorial} alt="Lingerie Queen editorial" fill sizes="(max-width: 1024px) 0px, 50vw" className="object-cover" priority />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/15 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-10 text-cream">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-cream/70">The MUSE house</p>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-cream/70">Lingerie Queen</p>
             <p className="mt-3 font-serif text-3xl leading-snug">Pieces made to feel like you.</p>
             <p className="mt-3 max-w-xs text-[12px] leading-relaxed text-cream/70">
               Save the pieces you love, follow your orders and check out in a moment.
@@ -105,7 +105,7 @@ export function AuthView({ mode }: { mode: "login" | "register" }) {
           <p className="mt-3 text-[13px] leading-relaxed text-stone">
             {isLogin
               ? "Your orders, saved addresses and wishlist await."
-              : "A few details and your MUSE experience is ready."}
+              : "A few details and your Lingerie Queen experience is ready."}
           </p>
 
           <form onSubmit={submit} className="mt-7 space-y-4">
@@ -178,7 +178,7 @@ export function AuthView({ mode }: { mode: "login" | "register" }) {
           </form>
 
           <p className="mt-6 text-center text-[12px] text-stone">
-            {isLogin ? "New to MUSE?" : "Already have an account?"}{" "}
+            {isLogin ? "New to Lingerie Queen?" : "Already have an account?"}{" "}
             <Link href={switchHref} className="text-ink underline underline-offset-4 hover:text-gold">
               {isLogin ? "Create an account" : "Sign in"}
             </Link>
@@ -187,8 +187,8 @@ export function AuthView({ mode }: { mode: "login" | "register" }) {
           {isLogin ? (
             <p className="mt-3 text-center text-[11px] leading-relaxed text-stone">
               Forgot your password? Write to{" "}
-              <a href={`mailto:${settings.email ?? "hello@muse.com"}`} className="underline underline-offset-4">
-                {settings.email ?? "hello@muse.com"}
+              <a href={`mailto:${settings.email ?? "info@lingeriequeen.com"}`} className="underline underline-offset-4">
+                {settings.email ?? "info@lingeriequeen.com"}
               </a>{" "}
               and we will help.
             </p>

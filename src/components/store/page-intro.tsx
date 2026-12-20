@@ -36,17 +36,18 @@ export function PageIntro({
   className?: string;
 }) {
   return (
-    <div className={cn("border-b border-line bg-ivory", className)}>
-      <div className={cn("container-luxe py-10 md:py-14", align === "center" && "text-center")}>
+    <div className={cn("relative overflow-hidden border-b border-white/10 bg-ink text-cream [&_.text-ink]:text-cream [&_.text-stone]:text-cream/55", className)}>
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(189,139,61,0.22),transparent_36%)]" />
+      <div className={cn("container-luxe relative flex min-h-[260px] flex-col justify-center py-14 md:min-h-[320px] md:py-20", align === "center" && "text-center")}>
         {breadcrumbs ? (
           <div className={cn("mb-6", align === "center" && "flex justify-center")}>
             <Breadcrumbs items={breadcrumbs} />
           </div>
         ) : null}
         {eyebrow ? <p className="eyebrow mb-3">{eyebrow}</p> : null}
-        <h1 className="font-serif text-4xl leading-tight text-ink sm:text-5xl">{title}</h1>
+        <h1 className="font-serif text-4xl font-semibold leading-tight text-cream sm:text-6xl">{title}</h1>
         {description ? (
-          <p className={cn("mt-4 max-w-2xl text-[13px] leading-relaxed text-stone", align === "center" && "mx-auto")}>
+          <p className={cn("mt-4 max-w-2xl text-[13px] leading-relaxed text-cream/65", align === "center" && "mx-auto")}>
             {description}
           </p>
         ) : null}

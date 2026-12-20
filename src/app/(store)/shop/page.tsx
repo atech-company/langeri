@@ -4,7 +4,7 @@ import { PageIntro } from "@/components/store/page-intro";
 
 export const metadata: Metadata = {
   title: "Shop all pieces",
-  description: "Browse the full MUSE collection: lingerie, sleepwear, clothing and accessories designed in Beirut.",
+  description: "Browse the full Lingerie Queen collection: lingerie, sleepwear, clothing and accessories in Syria.",
 };
 
 export default function ShopPage() {

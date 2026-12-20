@@ -32,7 +32,7 @@ export async function generateMetadata({
     description:
       category?.seo_description ??
       category?.description ??
-      `Shop ${title} at MUSE — soft fabrics, considered fits, delivered across Lebanon.`,
+      `Shop ${title} at Lingerie Queen — soft fabrics, considered fits, delivered across Syria.`,
   };
 }
 

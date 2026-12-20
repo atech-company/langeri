@@ -31,7 +31,7 @@ export async function generateMetadata({
     description:
       collection?.seo_description ??
       collection?.description ??
-      `Discover ${title}, a curated MUSE edit.`,
+      `Discover ${title}, a curated Lingerie Queen edit.`,
   };
 }
 

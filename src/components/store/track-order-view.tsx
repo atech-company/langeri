@@ -21,7 +21,7 @@ const steps = [
   { key: "confirmed", title: "Confirmed", copy: "Our team has approved it." },
   { key: "processing", title: "Preparing", copy: "Your pieces are being wrapped." },
   { key: "shipped", title: "On its way", copy: "Handed to our delivery partner." },
-  { key: "delivered", title: "Delivered", copy: "Enjoy your MUSE pieces." },
+  { key: "delivered", title: "Delivered", copy: "Enjoy your Lingerie Queen pieces." },
 ];
 
 export function TrackOrderView() {
@@ -138,7 +138,7 @@ export function TrackOrderView() {
                 <Truck className="h-4 w-4 text-gold" strokeWidth={1.5} /> Delivery
               </p>
               <p className="mt-2">
-                Orders are delivered across Lebanon within 2–4 working days. Cash on delivery is available for most
+                Orders are delivered across Syria within 2–4 working days. Cash on delivery is available for most
                 addresses.
               </p>
               {settings.phone ? (
@@ -283,7 +283,7 @@ export function TrackOrderView() {
                           <p>{address.line1}</p>
                           {address.line2 ? <p>{address.line2}</p> : null}
                           <p>{[address.area, address.city].filter(Boolean).join(", ")}</p>
-                          <p>{address.country ?? "Lebanon"}</p>
+                          <p>{address.country ?? "Syria"}</p>
                           <p className="text-stone">{address.phone}</p>
                         </address>
                       ))}
