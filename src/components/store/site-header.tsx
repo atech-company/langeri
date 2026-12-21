@@ -65,7 +65,7 @@ export function SiteHeader() {
     <header className={cn(
       "z-40 w-full transition-all duration-500",
       home ? "fixed inset-x-0 top-0" : "sticky top-0",
-      transparent ? "bg-transparent" : "border-b border-line/80 bg-cream/95 shadow-sm backdrop-blur-xl",
+      transparent ? "bg-transparent" : "border-b border-line/80 bg-cream/95 shadow-sm",
     )}>
       <div className="container-luxe">
         <div className="hidden min-h-[92px] grid-cols-[1fr_auto_1fr] items-center gap-6 lg:grid">
@@ -118,10 +118,10 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className={cn("fixed inset-0 z-50 max-w-[100dvw] overflow-hidden lg:hidden", menuOpen ? "pointer-events-auto" : "pointer-events-none")} aria-hidden={!menuOpen}>
+      <div className={cn("fixed inset-0 z-50 h-screen max-h-[100dvh] max-w-[100dvw] overflow-hidden lg:hidden", menuOpen ? "pointer-events-auto" : "pointer-events-none")} aria-hidden={!menuOpen}>
         <button className={cn("absolute inset-0 bg-black/55 transition-opacity", menuOpen ? "opacity-100" : "opacity-0")} onClick={() => setMenuOpen(false)} aria-label={t("header.closeMenu")} />
         <aside className={cn(
-          "absolute top-0 flex h-dvh w-[min(88dvw,24rem)] flex-col bg-[#f5f0e7] text-ink shadow-2xl transition-transform duration-500",
+          "absolute inset-y-0 flex h-screen max-h-[100dvh] w-[min(88dvw,24rem)] flex-col bg-[#f5f0e7] text-ink shadow-2xl transition-transform duration-500",
           isRtl ? "right-0" : "left-0",
           menuOpen ? "translate-x-0" : isRtl ? "translate-x-full" : "-translate-x-full",
         )}>
