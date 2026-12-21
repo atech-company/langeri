@@ -11,9 +11,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/form";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { Breadcrumbs } from "./page-intro";
+import { useLocale } from "@/lib/i18n/locale-provider";
 
 export function CartView() {
   const settings = useSettings();
+  const { l } = useLocale();
   const { cart, loading, updateItem, removeItem, applyCoupon } = useCart();
   const [coupon, setCoupon] = useState("");
   const [couponBusy, setCouponBusy] = useState(false);
@@ -72,7 +74,7 @@ export function CartView() {
       </div>
 
       <div className="container-luxe py-10 md:py-14">
-        <h1 className="font-serif text-4xl">Your bag</h1>
+        <h1 className="font-serif text-4xl">{l("Your bag")}</h1>
 
         {loading ? (
           <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_360px]">
@@ -89,7 +91,7 @@ export function CartView() {
             description="The pieces you choose will live here. Start with the new arrivals."
             action={
               <Button asChild variant="outline">
-                <Link href="/shop">Discover the collection</Link>
+                <Link href="/shop">{l("Discover the collection")}</Link>
               </Button>
             }
           />
@@ -97,9 +99,9 @@ export function CartView() {
           <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_360px] lg:gap-14">
             <div>
               <div className="hidden grid-cols-[1fr_auto_auto] gap-6 border-b border-line pb-3 text-[10px] uppercase tracking-[0.16em] text-stone sm:grid">
-                <span>Piece</span>
-                <span>Quantity</span>
-                <span className="text-right">Total</span>
+                <span>{l("Piece")}</span>
+                <span>{l("Quantity")}</span>
+                <span className="text-right">{l("Total")}</span>
               </div>
 
               <ul className="divide-y divide-line">
@@ -126,7 +128,7 @@ export function CartView() {
                           disabled={busyItem === item.id}
                           className="mt-2 inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.12em] text-stone transition-colors hover:text-danger"
                         >
-                          <Trash2 className="h-3 w-3" /> Remove
+                          <Trash2 className="h-3 w-3" /> {l("Remove")}
                         </button>
                       </div>
                     </div>
@@ -160,14 +162,14 @@ export function CartView() {
 
               <div className="mt-6 flex items-center justify-between">
                 <Link href="/shop" className="text-[10px] uppercase tracking-[0.16em] text-stone underline underline-offset-4 hover:text-ink">
-                  Continue shopping
+                  {l("Continue shopping")}
                 </Link>
               </div>
             </div>
 
             <aside className="lg:sticky lg:top-28 lg:self-start">
               <div className="border border-line bg-ivory p-6">
-                <h2 className="font-serif text-xl">Order summary</h2>
+                <h2 className="font-serif text-xl">{l("Order summary")}</h2>
 
                 <div className="mt-4 h-0.5 w-full bg-line">
                   <div className="h-full bg-champagne transition-all duration-500" style={{ width: `${progress}%` }} />
@@ -180,7 +182,7 @@ export function CartView() {
 
                 <div className="mt-5 space-y-2.5 border-t border-line pt-5 text-[13px]">
                   <div className="flex justify-between">
-                    <span className="text-stone">Subtotal</span>
+                    <span className="text-stone">{l("Subtotal")}</span>
                     <span>{formatMoney(subtotal, symbol)}</span>
                   </div>
                   {cart?.discount ? (
@@ -190,17 +192,17 @@ export function CartView() {
                     </div>
                   ) : null}
                   <div className="flex justify-between">
-                    <span className="text-stone">Delivery</span>
+                    <span className="text-stone">{l("Delivery")}</span>
                     <span>{cart?.shipping_fee ? formatMoney(cart.shipping_fee, symbol) : "Complimentary"}</span>
                   </div>
                   {cart?.tax ? (
                     <div className="flex justify-between">
-                      <span className="text-stone">Tax</span>
+                      <span className="text-stone">{l("Tax")}</span>
                       <span>{formatMoney(cart.tax, symbol)}</span>
                     </div>
                   ) : null}
                   <div className="flex justify-between border-t border-line pt-3 text-base">
-                    <span>Total</span>
+                    <span>{l("Total")}</span>
                     <span>{formatMoney(cart?.total ?? 0, symbol)}</span>
                   </div>
                 </div>
@@ -224,11 +226,11 @@ export function CartView() {
                       <Input
                         value={coupon}
                         onChange={(event) => setCoupon(event.target.value.toUpperCase())}
-                        placeholder="Promo code"
+                        placeholder={l("Promo code")}
                         className="h-10 text-xs"
                       />
                       <Button type="submit" variant="outline" size="sm" loading={couponBusy} className="h-10 shrink-0">
-                        Apply
+                        {l("Apply")}
                       </Button>
                     </form>
                   )}
@@ -237,7 +239,7 @@ export function CartView() {
 
                 <Button asChild size="lg" className="mt-5 w-full">
                   <Link href="/checkout">
-                    Checkout <ArrowRight className="h-4 w-4" />
+                    {l("Checkout")} <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
 

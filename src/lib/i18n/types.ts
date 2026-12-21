@@ -5,8 +5,8 @@ export const LOCALES: Locale[] = ["ar", "en"];
 /** Arabic is the primary language of the storefront; English is the alternative. */
 export const DEFAULT_LOCALE: Locale = "ar";
 
-export const LOCALE_COOKIE = "lq_locale";
-export const LOCALE_STORAGE_KEY = "lq_locale";
+export const LOCALE_COOKIE = "lq_locale_v2";
+export const LOCALE_STORAGE_KEY = "lq_locale_v2";
 
 export const LOCALE_DIRECTION: Record<Locale, "rtl" | "ltr"> = { ar: "rtl", en: "ltr" };
 

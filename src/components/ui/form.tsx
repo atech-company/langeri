@@ -1,5 +1,8 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/lib/i18n/locale-provider";
 
 const fieldBase =
   "w-full border border-line bg-white/70 px-3.5 text-sm text-ink placeholder:text-stone/60 transition-colors focus:border-gold focus:bg-white focus:outline-none disabled:cursor-not-allowed disabled:opacity-60";
@@ -59,12 +62,13 @@ export function Field({
   className?: string;
   children: React.ReactNode;
 }) {
+  const { l } = useLocale();
   return (
     <div className={className}>
-      {label ? <Label htmlFor={htmlFor}>{label}</Label> : null}
+      {label ? <Label htmlFor={htmlFor}>{l(label)}</Label> : null}
       {children}
       {error ? <p className="mt-1.5 text-xs text-danger">{error}</p> : null}
-      {!error && hint ? <p className="mt-1.5 text-xs text-stone">{hint}</p> : null}
+      {!error && hint ? <p className="mt-1.5 text-xs text-stone">{l(hint)}</p> : null}
     </div>
   );
 }

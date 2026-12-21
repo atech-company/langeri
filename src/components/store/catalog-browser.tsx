@@ -13,6 +13,7 @@ import { Select } from "@/components/ui/form";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Pagination } from "@/components/ui/pagination";
 import { EmptyState, ErrorState, Skeleton } from "@/components/ui/misc";
+import { useLocale } from "@/lib/i18n/locale-provider";
 
 const sortOptions = [
   { value: "newest", label: "Newest" },
@@ -32,6 +33,7 @@ export function CatalogBrowser({
   hideCollections?: boolean;
 }) {
   const settings = useSettings();
+  const { l } = useLocale();
   const [filters, setFilters] = useState<CatalogFilterState>({
     sort: "newest",
     page: 1,
@@ -129,18 +131,18 @@ export function CatalogBrowser({
           <input
             value={searchTerm}
             onChange={(event) => setSearchTerm(event.target.value)}
-            placeholder="Search this collection"
+            placeholder={l("Search this collection")}
             className="h-9 flex-1 bg-transparent text-sm outline-none placeholder:text-stone/60"
           />
           <button type="submit" className="text-[10px] uppercase tracking-[0.18em] text-ink hover:text-gold">
-            Search
+            {l("Search")}
           </button>
         </form>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <p className="text-[11px] uppercase tracking-[0.14em] text-stone">
-            {meta ? `${meta.total} ${meta.total === 1 ? "piece" : "pieces"}` : "Loading"}
-            {isFetching && !isLoading ? <span className="ml-2 text-stone/60">updating…</span> : null}
+            {meta ? `${meta.total} ${l(meta.total === 1 ? "piece" : "pieces")}` : l("Loading")}
+            {isFetching && !isLoading ? <span className="ml-2 text-stone/60">{l("updating…")}</span> : null}
           </p>
 
           <div className="flex items-center gap-2">
@@ -150,7 +152,7 @@ export function CatalogBrowser({
               className="lg:hidden"
               onClick={() => setMobileFiltersOpen(true)}
             >
-              <SlidersHorizontal className="h-3.5 w-3.5" /> Filters
+              <SlidersHorizontal className="h-3.5 w-3.5" /> {l("Filters")}
             </Button>
             <Select
               value={filters.sort ?? "newest"}
@@ -160,7 +162,7 @@ export function CatalogBrowser({
             >
               {sortOptions.map((option) => (
                 <option key={option.value} value={option.value}>
-                  {option.label}
+                  {l(option.label)}
                 </option>
               ))}
             </Select>
@@ -209,7 +211,7 @@ export function CatalogBrowser({
               description="Try removing a filter or exploring the full collection."
               action={
                 <Button variant="outline" size="sm" onClick={clear}>
-                  Clear filters
+                  {l("Clear filters")}
                 </Button>
               }
             />
@@ -235,7 +237,7 @@ export function CatalogBrowser({
 
       <Dialog open={mobileFiltersOpen} onOpenChange={setMobileFiltersOpen}>
         <DialogContent className="max-h-[85vh] max-w-md">
-          <DialogTitle className="sr-only">Filters</DialogTitle>
+          <DialogTitle className="sr-only">{l("Filters")}</DialogTitle>
           <CatalogFiltersPanel
             filters={filters}
             onChange={update}
@@ -244,7 +246,7 @@ export function CatalogBrowser({
             hideCollections={hideCollections}
           />
           <Button className="mt-6 w-full" onClick={() => setMobileFiltersOpen(false)}>
-            View {meta?.total ?? 0} pieces
+            {l("View")} {meta?.total ?? 0} {l("pieces")}
           </Button>
         </DialogContent>
       </Dialog>

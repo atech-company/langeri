@@ -17,6 +17,7 @@ import {
   pick,
   readLocale,
   translate,
+  localize,
   type Locale,
   type MessageKey,
   type TranslationParams,
@@ -29,6 +30,7 @@ interface LocaleValue {
   setLocale: (next: Locale) => void;
   toggleLocale: () => void;
   t: (key: MessageKey, params?: TranslationParams) => string;
+  l: (english: string) => string;
   /** Pick the Arabic or English side of a bilingual value coming from the API. */
   pick: (arabic?: string | null, english?: string | null) => string;
 }
@@ -99,6 +101,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       setLocale,
       toggleLocale,
       t: (key, params) => translate(locale, key, params),
+      l: (english) => localize(locale, english),
       pick: (arabic, english) => pick(locale, arabic, english),
     }),
     [locale, setLocale, toggleLocale],
