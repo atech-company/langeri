@@ -27,7 +27,7 @@ export function SiteHeader() {
   const [term, setTerm] = useState("");
 
   const home = pathname === "/";
-  const transparent = home && !scrolled;
+  const transparent = false;
   const links = navigation?.header ?? [];
   const logo = "/brand/logo-transparent.png";
   const storeName = brandName(locale, settings);
@@ -56,16 +56,17 @@ export function SiteHeader() {
     router.push(query ? `/shop?search=${encodeURIComponent(query)}` : "/shop");
   }
 
-  const textTone = transparent ? "text-white" : "text-ink";
-  const controlTone = transparent
-    ? "border-white/45 bg-black/10 text-white hover:bg-white hover:text-ink"
+  const darkHeader = home || transparent;
+  const textTone = darkHeader ? "text-white" : "text-ink";
+  const controlTone = darkHeader
+    ? "border-white/40 bg-transparent text-white hover:bg-white hover:text-black"
     : "border-ink/20 bg-white/60 text-ink hover:bg-ink hover:text-white";
 
   return (
     <header className={cn(
       "z-40 w-full transition-all duration-500",
-      home ? "fixed inset-x-0 top-0" : "sticky top-0",
-      transparent ? "bg-transparent" : "border-b border-line/80 bg-cream/95 shadow-sm",
+      home ? "fixed inset-x-0 top-0 bg-black" : "sticky top-0",
+      !home && "border-b border-line/80 bg-cream/95 shadow-sm",
     )}>
       <div className="container-luxe">
         <div className="hidden min-h-[92px] grid-cols-[1fr_auto_1fr] items-center gap-6 lg:grid">
@@ -74,7 +75,7 @@ export function SiteHeader() {
               {isAuthenticated ? t("header.myAccount") : t("header.signIn")}
             </Link>
             {!isAuthenticated ? <Link href="/register" className={cn("border px-4 py-2 transition-colors", controlTone)}>{t("header.createAccount")}</Link> : null}
-            <button onClick={() => setSearchOpen(true)} className={cn("ms-3 flex items-center gap-2 border-b py-2", transparent ? "border-white/60" : "border-ink/30")}>
+            <button onClick={() => setSearchOpen(true)} className={cn("ms-3 flex items-center gap-2 border-b py-2", darkHeader ? "border-white/60" : "border-ink/30")}>
               <Search className="h-4 w-4" /> {t("header.search")}
             </button>
           </div>
@@ -93,7 +94,7 @@ export function SiteHeader() {
           <div className={cn("flex items-center justify-end gap-4 text-[11px]", textTone)}>
             <Link href="/shop?sale=1" className={cn("border px-6 py-2 transition-colors", controlTone)}>{t("footer.sale")}</Link>
             <span className="font-medium">SYP</span>
-            <LanguageToggle className={cn("rounded-none", transparent && "border-white/45 bg-black/10 text-white [&_svg]:text-white")} />
+            <LanguageToggle className={cn("rounded-none", darkHeader && "border-white/45 bg-black text-white [&_svg]:text-white")} />
             <Link href="/cart" className="relative p-2" aria-label={t("header.bag")}>
               <ShoppingBag className="h-5 w-5" />
               {count > 0 ? <span className="absolute end-0 top-0 grid h-4 min-w-4 place-items-center rounded-full bg-gold px-1 text-[9px] text-white">{count}</span> : null}
@@ -101,7 +102,7 @@ export function SiteHeader() {
           </div>
         </div>
 
-        <nav className={cn("hidden items-center justify-center gap-7 overflow-hidden border-t pb-4 pt-3 text-[12px] lg:flex", transparent ? "border-white/20 text-white" : "border-line text-charcoal")}>
+        <nav className={cn("hidden items-center justify-center gap-7 overflow-hidden border-t pb-4 pt-3 text-[12px] lg:flex", darkHeader ? "border-white/20 text-white" : "border-line text-charcoal")}>
           <Link href="/shop" className="transition-opacity hover:opacity-60">{t("nav.shop")}</Link>
           {links.slice(0, 11).map((item) => <Link key={item.id} href={item.url} className="whitespace-nowrap transition-opacity hover:opacity-60">{navLabel(locale, item.label)}</Link>)}
         </nav>
