@@ -9,7 +9,7 @@ import { useAuth, useCart, useSettings } from "@/components/providers";
 import { useNavigation } from "@/lib/hooks";
 import { brandName, navLabel } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/locale-provider";
-import { cn, mediaUrl } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { LanguageToggle } from "./language-toggle";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
@@ -29,7 +29,7 @@ export function SiteHeader() {
   const home = pathname === "/";
   const transparent = home && !scrolled;
   const links = navigation?.header ?? [];
-  const logo = mediaUrl(settings.logo);
+  const logo = "/brand/logo-transparent.png";
   const storeName = brandName(locale, settings);
 
   useEffect(() => {
@@ -81,7 +81,7 @@ export function SiteHeader() {
 
           <Link href="/" className={cn("flex min-w-[220px] flex-col items-center justify-center", textTone)}>
             {logo ? (
-              <Image src={logo} alt={storeName} width={210} height={88} className="h-[76px] w-auto object-contain mix-blend-multiply" />
+              <Image src={logo} alt={storeName} width={210} height={88} className="h-[76px] w-auto object-contain" priority />
             ) : (
               <>
                 <span className="font-serif text-4xl font-semibold tracking-[0.12em]">{storeName}</span>
@@ -109,7 +109,7 @@ export function SiteHeader() {
         <div className="grid h-[72px] grid-cols-[1fr_auto_1fr] items-center lg:hidden">
           <button onClick={() => setMenuOpen(true)} className={cn("justify-self-start p-2", textTone)} aria-label={t("header.openMenu")}><Menu className="h-6 w-6" /></button>
           <Link href="/" className={cn("max-w-[170px] text-center", textTone)}>
-            {logo ? <Image src={logo} alt={storeName} width={150} height={60} className="mx-auto h-14 w-auto object-contain mix-blend-multiply" /> : <span className="font-serif text-2xl font-semibold">{storeName}</span>}
+            {logo ? <Image src={logo} alt={storeName} width={150} height={60} className="mx-auto h-14 w-auto object-contain" priority /> : <span className="font-serif text-2xl font-semibold">{storeName}</span>}
           </Link>
           <div className={cn("flex items-center justify-self-end", textTone)}>
             <button onClick={() => setSearchOpen(true)} className="p-2" aria-label={t("header.search")}><Search className="h-5 w-5" /></button>
